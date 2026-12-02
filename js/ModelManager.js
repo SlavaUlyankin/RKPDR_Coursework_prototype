@@ -14,8 +14,8 @@ import {
 
 // Иерархия:
 //   root   — позиция в мировых координатах (точка размещения), скрыт до размещения
-//    └ pivot — поворот и пользовательский масштаб (вокруг центра основания модели)
-//       └ holder — нормализованная модель (низ на y=0, центр по x/z в нуле)
+//    └ pivot — вращение вокруг центра, масштаб и высота над поверхностью
+//       └ holder — нормализованная модель с центром в начале координат
 export class ModelManager {
   constructor(scene, { onNotice } = {}) {
     this.scene = scene;
@@ -25,6 +25,7 @@ export class ModelManager {
     this.root = new THREE.Group();
     this.root.visible = false;
     this.pivot = new THREE.Group();
+    this.pivot.rotation.order = 'YXZ';
     this.root.add(this.pivot);
     scene.add(this.root);
 
@@ -35,6 +36,7 @@ export class ModelManager {
     this.loadToken = 0;
 
     this.rotationY = 0;
+    this.tiltX = 0;
     this.userScale = 1;
     this.colorId = 'original';
     this.finishId = 'original';
@@ -76,6 +78,9 @@ export class ModelManager {
       if (entry.url) note += ' Показан запасной куб.';
     }
 
+    // Ориентация исходной анатомической модели сохраняется при сбросе управления.
+    // Запасной куб не переворачиваем.
+    if (!object.userData.isFallback) object.rotation.x += entry.rotationX || 0;
     this.swapObject(object);
     this.currentId = object.userData.isFallback && entry.url ? 'cube' : entry.id;
     this.applyColor(this.colorId);
@@ -132,10 +137,11 @@ export class ModelManager {
     this.pivot.add(holder);
   }
 
-  // Размер, центр по x/z, низ на y=0
+  // Масштаб и центр геометрии определяем в локальной системе нового holder,
+  // до подключения к уже размещённому или повёрнутому pivot.
   normalize(holder, object) {
     object.updateMatrixWorld(true);
-    let box = new THREE.Box3().setFromObject(object);
+    let box = new THREE.Box3().setFromObject(object, true);
     const size = box.getSize(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z);
 
@@ -144,11 +150,11 @@ export class ModelManager {
     }
 
     object.updateMatrixWorld(true);
-    box = new THREE.Box3().setFromObject(object);
+    box = new THREE.Box3().setFromObject(object, true);
     const center = box.getCenter(new THREE.Vector3());
     object.position.x -= center.x;
     object.position.z -= center.z;
-    object.position.y -= box.min.y;
+    object.position.y -= center.y;
     holder.updateMatrixWorld(true);
   }
 
@@ -170,6 +176,11 @@ export class ModelManager {
     this.applyTransform();
   }
 
+  tiltBy(degrees) {
+    this.tiltX += THREE.MathUtils.degToRad(degrees);
+    this.applyTransform();
+  }
+
   scaleBy(factor) {
     this.userScale = THREE.MathUtils.clamp(this.userScale * factor, SCALE_MIN, SCALE_MAX);
     this.applyTransform();
@@ -177,13 +188,26 @@ export class ModelManager {
 
   resetTransform() {
     this.rotationY = 0;
+    this.tiltX = 0;
     this.userScale = 1;
     this.applyTransform();
   }
 
   applyTransform() {
+    this.pivot.rotation.x = this.tiltX;
     this.pivot.rotation.y = this.rotationY;
     this.pivot.scale.setScalar(this.userScale);
+    if (!this.holder) return;
+
+    // После изменения наклона нижняя реальная вершина снова ставится на
+    // плоскость размещения. Центр по X/Z остаётся на точке размещения.
+    this.pivot.position.y = 0;
+    this.root.updateWorldMatrix(true, true);
+    const box = new THREE.Box3().setFromObject(this.pivot, true);
+    if (!box.isEmpty()) {
+      const surfaceY = this.root.getWorldPosition(new THREE.Vector3()).y;
+      this.pivot.position.y = surfaceY - box.min.y;
+    }
   }
 
   getScalePercent() {

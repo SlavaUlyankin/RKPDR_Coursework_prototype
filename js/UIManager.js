@@ -2,7 +2,6 @@ import {
   MODELS,
   COLOR_PRESETS,
   FINISH_PRESETS,
-  ROTATION_STEP,
   DEFAULT_MODEL_ID
 } from './config.js';
 
@@ -20,6 +19,7 @@ export class UIManager {
     this.exitBtn = $('exit-button');
     this.toggleBtn = $('toggle-controls');
     this.controlsEl = $('controls');
+    this.placed = false;
     this.scaleValueEl = $('scale-value');
     this.modelListEl = $('model-list');
     this.colorListEl = $('color-list');
@@ -68,11 +68,10 @@ export class UIManager {
 
   bindButtons() {
     const $ = (id) => document.getElementById(id);
-    $('btn-rotate-left').textContent = `⟲ ${ROTATION_STEP}°`;
-    $('btn-rotate-right').textContent = `⟳ ${ROTATION_STEP}°`;
-
     $('btn-rotate-left').addEventListener('click', () => this.actions.onRotate(-1));
     $('btn-rotate-right').addEventListener('click', () => this.actions.onRotate(1));
+    $('btn-tilt-forward').addEventListener('click', () => this.actions.onTilt(1));
+    $('btn-tilt-back').addEventListener('click', () => this.actions.onTilt(-1));
     $('btn-scale-down').addEventListener('click', () => this.actions.onScale(-1));
     $('btn-scale-up').addEventListener('click', () => this.actions.onScale(1));
     $('btn-reset').addEventListener('click', () => this.actions.onReset());
@@ -81,11 +80,9 @@ export class UIManager {
     this.exitBtn.addEventListener('click', () => this.actions.onExit());
 
     this.toggleBtn.addEventListener('click', () => {
-      const hide = !this.controlsEl.hidden;
-      this.controlsEl.hidden = hide;
-      this.toggleBtn.textContent = hide ? 'Показать панель' : 'Скрыть панель';
-      this.toggleBtn.setAttribute('aria-expanded', String(!hide));
+      this.showControls(this.controlsEl.hidden);
     });
+
   }
 
   // Нажатия по интерфейсу не должны превращаться в select (размещение объекта).
@@ -124,6 +121,19 @@ export class UIManager {
 
   setStartEnabled(enabled) {
     this.startBtn.disabled = !enabled;
+  }
+
+  showControls(show) {
+    this.controlsEl.hidden = !show;
+    this.toggleBtn.textContent = show ? 'Скрыть управление' : 'Показать управление';
+    this.toggleBtn.setAttribute('aria-expanded', String(show));
+  }
+
+  setPlaced(placed) {
+    if (placed && !this.placed) this.showControls(true);
+    if (!placed) this.showControls(false);
+    this.placed = placed;
+    this.toggleBtn.hidden = !placed;
   }
 
   setARActive(active) {

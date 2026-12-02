@@ -2,7 +2,7 @@ import { ARApp } from './ARApp.js';
 import { ModelManager } from './ModelManager.js';
 import { UIManager } from './UIManager.js';
 import { EnvironmentManager } from './EnvironmentManager.js';
-import { DEFAULT_MODEL_ID, ROTATION_STEP, SCALE_STEP } from './config.js';
+import { DEFAULT_MODEL_ID, ROTATION_STEP, TILT_STEP, SCALE_STEP } from './config.js';
 
 const overlay = document.getElementById('overlay');
 const container = document.getElementById('canvas-container');
@@ -22,6 +22,7 @@ const ui = new UIManager(overlay, {
   },
   onExit: () => app.end(),
   onRotate: (dir) => models.rotateBy(dir * ROTATION_STEP),
+  onTilt: (dir) => models.tiltBy(dir * TILT_STEP),
   onScale: (dir) => {
     models.scaleBy(dir > 0 ? SCALE_STEP : 1 / SCALE_STEP);
     ui.setScaleLabel(models.getScalePercent());
@@ -49,6 +50,7 @@ const app = new ARApp({
     onStatus: (text) => ui.setStatus(text),
     onPlace: (position) => {
       models.place(position);
+      ui.setPlaced(true);
       ui.setStatus('Объект размещён. Тап по плоскости перенесёт его.');
     },
     onSessionStart: ({ domOverlay }) => {
@@ -60,6 +62,7 @@ const app = new ARApp({
     },
     onSessionEnd: () => {
       models.hide();
+      ui.setPlaced(false);
       ui.setARActive(false);
       ui.setStartEnabled(true);
       notes.overlay = '';
@@ -73,13 +76,17 @@ const models = new ModelManager(app.scene);
 const environment = new EnvironmentManager(app.renderer, app.scene);
 
 async function selectModel(id) {
-  ui.setStatus('Загрузка модели...');
+  // Во время AR главный статус сообщает о поверхности и размещении.
+  // Состояние ресурса и ошибки отображаются отдельно в notes.model.
+  if (!app.session) ui.setStatus('Загрузка модели...');
   const result = await models.setModel(id);
   if (result.stale) return;
   notes.model = result.note;
   refreshNotes();
   ui.setActiveModel(result.activeId);
-  ui.setStatus(result.note ? 'Не удалось загрузить модель. Проверьте сведения ниже.' : 'Модель загружена.');
+  if (!app.session) {
+    ui.setStatus(result.note ? 'Не удалось загрузить модель. Проверьте сведения ниже.' : 'Модель загружена.');
+  }
 }
 
 async function init() {

@@ -37,18 +37,20 @@
       <button id="start-button" class="button ui-block" type="button" disabled>Запустить AR</button>
       <button id="exit-button" class="button button-secondary ui-block" type="button" hidden>Завершить AR</button>
 
-      <button id="toggle-controls" class="button button-small ui-block" type="button" aria-expanded="true">Скрыть панель</button>
-
-      <section id="controls" class="panel controls ui-block" aria-label="Управление объектом">
-        <div class="control-row" role="group" aria-label="Поворот и масштаб">
-          <button id="btn-rotate-left" class="ctrl" type="button" aria-label="Повернуть влево">⟲</button>
-          <button id="btn-rotate-right" class="ctrl" type="button" aria-label="Повернуть вправо">⟳</button>
-          <button id="btn-scale-down" class="ctrl" type="button" aria-label="Уменьшить">−</button>
-          <button id="btn-scale-up" class="ctrl" type="button" aria-label="Увеличить">+</button>
-          <button id="btn-reset" class="ctrl" type="button" aria-label="Сбросить поворот и масштаб">Сброс</button>
+      <button id="toggle-controls" class="button button-small ui-block" type="button" aria-expanded="false" aria-controls="controls" hidden>Показать управление</button>
+      <section id="controls" class="panel controls ui-block" aria-label="Управление объектом" hidden>
+        <div class="control-row" role="group" aria-label="Поворот, наклон и масштаб">
+          <button id="btn-rotate-left" class="ctrl" type="button" aria-label="Повернуть влево"><span aria-hidden="true">⟲</span>Влево</button>
+          <button id="btn-rotate-right" class="ctrl" type="button" aria-label="Повернуть вправо"><span aria-hidden="true">⟳</span>Вправо</button>
+          <button id="btn-tilt-forward" class="ctrl" type="button" aria-label="Наклонить вперёд"><span aria-hidden="true">↑</span>Вперёд</button>
+          <button id="btn-tilt-back" class="ctrl" type="button" aria-label="Наклонить назад"><span aria-hidden="true">↓</span>Назад</button>
+          <button id="btn-scale-down" class="ctrl" type="button" aria-label="Уменьшить"><span aria-hidden="true">−</span>Меньше</button>
+          <button id="btn-scale-up" class="ctrl" type="button" aria-label="Увеличить"><span aria-hidden="true">+</span>Больше</button>
+          <button id="btn-reset" class="ctrl ctrl-reset" type="button" aria-label="Сбросить поворот, наклон и масштаб">Сброс</button>
         </div>
         <p class="scale-line">Масштаб: <span id="scale-value">100%</span></p>
-
+      </section>
+      <div hidden>
         <div class="group">
           <span class="group-title">Модель</span>
           <div id="model-list" class="chips"></div>
@@ -63,7 +65,7 @@
           <span class="group-title">Материал</span>
           <div id="finish-list" class="chips"></div>
         </div>
-      </section>
+      </div>
     </div>
   </div>
 

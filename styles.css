@@ -73,6 +73,7 @@ body.ar-active {
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  margin-top: auto;
 }
 
 #status-panel {
@@ -125,7 +126,7 @@ body.ar-active {
 }
 
 .button-small {
-  min-height: 40px;
+  min-height: 44px;
   font-size: 0.9rem;
   background: rgba(0, 0, 0, 0.55);
 }
@@ -135,8 +136,6 @@ body.ar-active {
   pointer-events: auto;
   width: 100%;
   max-width: 480px;
-  max-height: 40vh;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -144,8 +143,8 @@ body.ar-active {
 
 .control-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .ctrl {
@@ -154,10 +153,18 @@ body.ar-active {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  font-size: 1.2rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
 }
+
+.ctrl span {
+  display: block;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.ctrl-reset { grid-column: span 2; }
 
 .ctrl:active {
   background: rgba(255, 255, 255, 0.32);
@@ -231,12 +238,10 @@ body.ar-active #intro {
   display: none;
 }
 
-body.ar-active .controls {
-  max-height: 34vh;
-}
-
 @media (max-height: 560px) {
-  .controls {
-    max-height: 32vh;
-  }
+  .controls { padding: 5px 8px; }
+  .ctrl { min-height: 44px; }
+  .bottom { gap: 4px; }
+  .button-secondary, .button-small { min-height: 44px; }
+  #status-panel { padding: 5px 8px; }
 }

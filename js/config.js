@@ -3,7 +3,7 @@
 // Список моделей. Для добавления новой положите .glb в ./models/ и добавьте строку сюда.
 // url: null означает встроенный запасной куб.
 export const MODELS = [
-  { id: 'main', name: 'Верхний правый первый моляр', url: './models/upper-right-first-molar.glb' }
+  { id: 'main', name: 'Верхний правый первый моляр', url: './models/upper-right-first-molar.glb', rotationX: Math.PI }
   // Пример второй модели:
   // { id: 'chair', name: 'Стул', url: './models/chair.glb' },
 ];
@@ -26,6 +26,7 @@ export const SCALE_STEP = 1.25; // множитель за одно нажати
 
 // Шаг поворота, градусы
 export const ROTATION_STEP = 15;
+export const TILT_STEP = 15;
 
 // Цвета. hex: null означает «оригинальный цвет материала»
 export const COLOR_PRESETS = [
