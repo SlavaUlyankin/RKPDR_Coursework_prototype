@@ -1,0 +1,282 @@
+[
+  {
+    "name": "upper-right-central-incisor",
+    "fma": "FMA55681",
+    "elements": [
+      "FJ1279"
+    ],
+    "vertices": 647,
+    "triangles": 1288,
+    "sha256": "2f1ebaaaf528fc098616d10963d92ce690a1ecec44f77145e15b9f252b0f9e9f"
+  },
+  {
+    "name": "upper-right-lateral-incisor",
+    "fma": "FMA55680",
+    "elements": [
+      "FJ1280"
+    ],
+    "vertices": 686,
+    "triangles": 1368,
+    "sha256": "7328e0d8a883c31d42a81d90ca91b73f584d52737b797bff91b8eeed6c77bb07"
+  },
+  {
+    "name": "upper-right-canine",
+    "fma": "FMA55798",
+    "elements": [
+      "FJ1281"
+    ],
+    "vertices": 698,
+    "triangles": 1392,
+    "sha256": "820613c4dd4bd75d5a8c853845cbc91bc4eb8a4c1aa16a3facd651fcc2545670"
+  },
+  {
+    "name": "upper-right-first-premolar",
+    "fma": "FMA55689",
+    "elements": [
+      "FJ1277"
+    ],
+    "vertices": 816,
+    "triangles": 1610,
+    "sha256": "0ff7ef7db21a786f997b52cd628f066b287abba421155448f03a69aca970f8be"
+  },
+  {
+    "name": "upper-right-second-premolar",
+    "fma": "FMA55688",
+    "elements": [
+      "FJ1278"
+    ],
+    "vertices": 748,
+    "triangles": 1466,
+    "sha256": "fb22dd4ac7e4a6e9279123a3b1933858ebbca5791d27afec1f9d5191be423f82"
+  },
+  {
+    "name": "upper-right-first-molar",
+    "fma": "FMA55698",
+    "elements": [
+      "FJ1276"
+    ],
+    "vertices": 1099,
+    "triangles": 2156,
+    "sha256": "87e94a79ecdfe914adcc2cfcd2b02566a662641ca99f6dd00bf9aa09ceceeab2"
+  },
+  {
+    "name": "upper-right-second-molar",
+    "fma": "FMA55697",
+    "elements": [
+      "FJ1275"
+    ],
+    "vertices": 961,
+    "triangles": 1850,
+    "sha256": "6f4bd7afd555c401584bcdd8b9e2a13d6587d41dac5aba0771e2ddba74d03523"
+  },
+  {
+    "name": "upper-left-central-incisor",
+    "fma": "FMA55682",
+    "elements": [
+      "FJ1265"
+    ],
+    "vertices": 646,
+    "triangles": 1288,
+    "sha256": "cdec83178daa828ddabbb290e66be661327a7975e62274a6f38f867033c52fd6"
+  },
+  {
+    "name": "upper-left-lateral-incisor",
+    "fma": "FMA55683",
+    "elements": [
+      "FJ1266"
+    ],
+    "vertices": 691,
+    "triangles": 1378,
+    "sha256": "8bd495b6be16f7d812f7c7c96c79b5120afd52c524a31dd1761d41d40aea2aea"
+  },
+  {
+    "name": "upper-left-canine",
+    "fma": "FMA55799",
+    "elements": [
+      "FJ1267"
+    ],
+    "vertices": 698,
+    "triangles": 1392,
+    "sha256": "c078da0ab49b23e3ed9b3a6a0098a361660195ba75edaaa5ee6107678cd43cbc"
+  },
+  {
+    "name": "upper-left-first-premolar",
+    "fma": "FMA55690",
+    "elements": [
+      "FJ1262"
+    ],
+    "vertices": 818,
+    "triangles": 1610,
+    "sha256": "e766e141d0cc0b857a9041750ad45faba439c1d00d8a4512b1e8982377b19ce6"
+  },
+  {
+    "name": "upper-left-second-premolar",
+    "fma": "FMA55691",
+    "elements": [
+      "FJ1264"
+    ],
+    "vertices": 748,
+    "triangles": 1466,
+    "sha256": "fe818538f1c9bd457c3f18317920be9181c74bbdb8d446dc58e6761a7fcb23fe"
+  },
+  {
+    "name": "upper-left-first-molar",
+    "fma": "FMA55699",
+    "elements": [
+      "FJ1261"
+    ],
+    "vertices": 1084,
+    "triangles": 2156,
+    "sha256": "cc700a54e5e12fa16b0e39061b56ab5655f1036b14305aa2b4dea14ddc29beb5"
+  },
+  {
+    "name": "upper-left-second-molar",
+    "fma": "FMA55700",
+    "elements": [
+      "FJ1263"
+    ],
+    "vertices": 949,
+    "triangles": 1848,
+    "sha256": "0999fe23075ea2dfe12332360f2d7a2d2eaf5988966dfb9e91d030ca1e63483b"
+  },
+  {
+    "name": "lower-left-central-incisor",
+    "fma": "FMA57143",
+    "elements": [
+      "FJ1258"
+    ],
+    "vertices": 461,
+    "triangles": 918,
+    "sha256": "89b9389b9f07ce18adcb86225c76cdc16beeebb6f4c17e9875052202b29efe9f"
+  },
+  {
+    "name": "lower-left-lateral-incisor",
+    "fma": "FMA57141",
+    "elements": [
+      "FJ1259"
+    ],
+    "vertices": 483,
+    "triangles": 960,
+    "sha256": "5ab9891a9e1ee787b8399ac8472e104be6e6ce2a7c69440216e6315a9a9e5726"
+  },
+  {
+    "name": "lower-left-canine",
+    "fma": "FMA55687",
+    "elements": [
+      "FJ1260"
+    ],
+    "vertices": 592,
+    "triangles": 1180,
+    "sha256": "f96e2234875cb3c9a084396862f4198e33a1c3988497c01c59e86f16e263a754"
+  },
+  {
+    "name": "lower-left-first-premolar",
+    "fma": "FMA55693",
+    "elements": [
+      "FJ1255"
+    ],
+    "vertices": 592,
+    "triangles": 1176,
+    "sha256": "bce14174b60213fbdbc3661392f8eead03f1737b9485362183b390f08db8411c"
+  },
+  {
+    "name": "lower-left-second-premolar",
+    "fma": "FMA55692",
+    "elements": [
+      "FJ1257"
+    ],
+    "vertices": 566,
+    "triangles": 1122,
+    "sha256": "9082194591affb6e9e7a15ccb965c876218817e5dcc138b62a34f810942d5fd5"
+  },
+  {
+    "name": "lower-left-first-molar",
+    "fma": "FMA55704",
+    "elements": [
+      "FJ1254"
+    ],
+    "vertices": 885,
+    "triangles": 1762,
+    "sha256": "1200a853c462edd05dbadecfeda220e6726ae699749861cbdcce4b9ff3276764"
+  },
+  {
+    "name": "lower-left-second-molar",
+    "fma": "FMA55703",
+    "elements": [
+      "FJ1256"
+    ],
+    "vertices": 823,
+    "triangles": 1616,
+    "sha256": "d8140a9f0c5975d3d533c1cd894f449b0fe92a0a794a80b232c8cd370a18239a"
+  },
+  {
+    "name": "lower-right-central-incisor",
+    "fma": "FMA57142",
+    "elements": [
+      "FJ1272"
+    ],
+    "vertices": 463,
+    "triangles": 920,
+    "sha256": "dd0cebe009df9eb27ce9695878b84608b8274fa8a60de13e3d293b043327beb8"
+  },
+  {
+    "name": "lower-right-lateral-incisor",
+    "fma": "FMA57140",
+    "elements": [
+      "FJ1273"
+    ],
+    "vertices": 486,
+    "triangles": 958,
+    "sha256": "53a7b8f8c42347e584f89fbe09388b6580e8a7b484ca6c5b027e903828a170fa"
+  },
+  {
+    "name": "lower-right-canine",
+    "fma": "FMA55686",
+    "elements": [
+      "FJ1274"
+    ],
+    "vertices": 591,
+    "triangles": 1178,
+    "sha256": "b8e52762655e5547b817a0b0b5bd76c93e36c382995f9420173e8aef2f7eb413"
+  },
+  {
+    "name": "lower-right-first-premolar",
+    "fma": "FMA55694",
+    "elements": [
+      "FJ1269"
+    ],
+    "vertices": 592,
+    "triangles": 1180,
+    "sha256": "e1ce4bd808e1bb0183f80d7ab777abdfdffece06b7162ff41541101a2d8ce836"
+  },
+  {
+    "name": "lower-right-second-premolar",
+    "fma": "FMA55695",
+    "elements": [
+      "FJ1271"
+    ],
+    "vertices": 567,
+    "triangles": 1124,
+    "sha256": "7d05bfee1afd3490ece8a2ff9fe7569853cb7e5c454612cf8288b97bbbd2a0b2"
+  },
+  {
+    "name": "lower-right-first-molar",
+    "fma": "FMA55705",
+    "elements": [
+      "FJ1268"
+    ],
+    "vertices": 889,
+    "triangles": 1762,
+    "sha256": "83c1adf6f9d41c7b2006d717963a7a632f46160ee1a7b5f52005ab9f0ef5abd2"
+  },
+  {
+    "name": "lower-right-second-molar",
+    "fma": "FMA55706",
+    "elements": [
+      "FJ1270"
+    ],
+    "vertices": 818,
+    "triangles": 1620,
+    "sha256": "64137f2072db6f1b6da5453a18890ea4e6c37a49b76a0796bdfa13711c3c8d1c"
+  }
+]

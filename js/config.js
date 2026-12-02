@@ -1,17 +1,39 @@
 // Все пути относительные: работают и локально, и на https://username.github.io/repository-name/
 
-// Список моделей. Для добавления новой положите .glb в ./models/ и добавьте строку сюда.
-// url: null означает встроенный запасной куб.
-export const MODELS = [
-  { id: 'main', name: 'Верхний правый первый моляр', url: './models/upper-right-first-molar.glb', rotationX: Math.PI }
-  // Пример второй модели:
-  // { id: 'chair', name: 'Стул', url: './models/chair.glb' },
+// В исходном наборе отсутствуют зубы мудрости. Номера указаны по системе FDI.
+const TOOTH_TYPES = [
+  ['central-incisor', 'Центральный резец'],
+  ['lateral-incisor', 'Боковой резец'],
+  ['canine', 'Клык'],
+  ['first-premolar', 'Первый премоляр'],
+  ['second-premolar', 'Второй премоляр'],
+  ['first-molar', 'Первый моляр'],
+  ['second-molar', 'Второй моляр']
 ];
+
+const QUADRANTS = [
+  { prefix: 'upper-right', group: 'Верхняя челюсть — справа', fdi: 1, rotationX: Math.PI },
+  { prefix: 'upper-left', group: 'Верхняя челюсть — слева', fdi: 2, rotationX: Math.PI },
+  { prefix: 'lower-left', group: 'Нижняя челюсть — слева', fdi: 3, rotationX: 0 },
+  { prefix: 'lower-right', group: 'Нижняя челюсть — справа', fdi: 4, rotationX: 0 }
+];
+
+export const MODELS = QUADRANTS.flatMap((quadrant) => TOOTH_TYPES.map(([type, label], index) => {
+  const name = `${quadrant.prefix}-${type}`;
+  const isDefault = name === 'upper-right-first-molar';
+  return {
+    id: isDefault ? 'main' : name,
+    name: `${quadrant.fdi}${index + 1} — ${label}`,
+    group: quadrant.group,
+    url: isDefault ? './models/upper-right-first-molar.glb' : `./models/teeth/${name}.glb`,
+    rotationX: quadrant.rotationX
+  };
+}));
 
 export const DEFAULT_MODEL_ID = 'main';
 
 // Если false и модель не загрузилась, остаётся предыдущий объект (куб не подставляется)
-export const USE_FALLBACK_CUBE = true;
+export const USE_FALLBACK_CUBE = false;
 
 // Необязательный HDRI. Если файла нет, используется RoomEnvironment
 export const HDRI_URL = './hdri/environment.hdr';

@@ -141,6 +141,21 @@ body.ar-active {
   gap: 8px;
 }
 
+.model-label {
+  font-size: 0.85rem;
+}
+
+.model-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+  background: #222b35;
+  color: #ffffff;
+  font: inherit;
+}
+
 .control-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

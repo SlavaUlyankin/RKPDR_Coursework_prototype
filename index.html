@@ -24,8 +24,8 @@
   <div id="overlay">
     <header id="intro" class="panel">
       <h1>Виртуальный гид по анатомии зуба</h1>
-      <p>Учебная модель внешней поверхности верхнего правого первого моляра. Внутренние ткани не показаны.</p>
-      <p>Модель: © DBCLS / BodyParts3D, переработка OrganUI и выделение зуба для курсовой. <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 Japan</a>. <a href="./АТРИБУЦИЯ_МОДЕЛИ.md">Источник и изменения</a>.</p>
+      <p>Учебные модели внешней поверхности 28 постоянных зубов. Внутренние ткани не показаны.</p>
+      <p>Модели: © DBCLS / BodyParts3D, переработка OrganUI и выделение зубов для курсовой. <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 Japan</a>. <a href="./АТРИБУЦИЯ_МОДЕЛИ.md">Источник и изменения</a>.</p>
     </header>
 
     <div class="bottom">
@@ -39,6 +39,8 @@
 
       <button id="toggle-controls" class="button button-small ui-block" type="button" aria-expanded="false" aria-controls="controls" hidden>Показать управление</button>
       <section id="controls" class="panel controls ui-block" aria-label="Управление объектом" hidden>
+        <label class="model-label" for="model-list">Выберите зуб (стороны пациента)</label>
+        <select id="model-list" class="model-select" aria-label="Выберите зуб"></select>
         <div class="control-row" role="group" aria-label="Поворот, наклон и масштаб">
           <button id="btn-rotate-left" class="ctrl" type="button" aria-label="Повернуть влево"><span aria-hidden="true">⟲</span>Влево</button>
           <button id="btn-rotate-right" class="ctrl" type="button" aria-label="Повернуть вправо"><span aria-hidden="true">⟳</span>Вправо</button>
@@ -51,11 +53,6 @@
         <p class="scale-line">Масштаб: <span id="scale-value">100%</span></p>
       </section>
       <div hidden>
-        <div class="group">
-          <span class="group-title">Модель</span>
-          <div id="model-list" class="chips"></div>
-        </div>
-
         <div class="group" hidden>
           <span class="group-title">Цвет</span>
           <div id="color-list" class="chips"></div>

@@ -29,14 +29,26 @@ export class UIManager {
     this.bindButtons();
     this.guardXrSelect();
 
-    this.setActive(this.modelListEl, DEFAULT_MODEL_ID);
+    this.setActiveModel(DEFAULT_MODEL_ID);
     this.setActive(this.colorListEl, 'original');
     this.setActive(this.finishListEl, 'original');
     this.setScaleLabel(100);
   }
 
   buildLists() {
-    MODELS.forEach((m) => this.addItem(this.modelListEl, 'chip', m.id, m.name, null, () => this.actions.onModel(m.id)));
+    let group;
+    MODELS.forEach((model) => {
+      if (!group || group.label !== model.group) {
+        group = document.createElement('optgroup');
+        group.label = model.group;
+        this.modelListEl.appendChild(group);
+      }
+      const option = document.createElement('option');
+      option.value = model.id;
+      option.textContent = model.name;
+      group.appendChild(option);
+    });
+    this.modelListEl.addEventListener('change', () => this.actions.onModel(this.modelListEl.value));
 
     COLOR_PRESETS.forEach((c) => {
       const btn = this.addItem(this.colorListEl, 'swatch', c.id, '', c.name, () => this.actions.onColor(c.id));
@@ -102,7 +114,7 @@ export class UIManager {
     });
   }
 
-  setActiveModel(id) { this.setActive(this.modelListEl, id); }
+  setActiveModel(id) { this.modelListEl.value = id; }
   setActiveColor(id) { this.setActive(this.colorListEl, id); }
   setActiveFinish(id) { this.setActive(this.finishListEl, id); }
 
