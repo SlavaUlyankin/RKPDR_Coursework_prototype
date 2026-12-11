@@ -24,9 +24,22 @@
   <div id="overlay">
     <header id="intro" class="panel">
       <h1>Виртуальный гид по анатомии зуба</h1>
-      <p>Учебные модели внешней поверхности 28 постоянных зубов. Внутренние ткани не показаны.</p>
+      <p>28 постоянных зубов. В режиме разреза внутренние ткани показаны схематически.</p>
       <p>Модели: © DBCLS / BodyParts3D, переработка OrganUI и выделение зубов для курсовой. <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC BY-SA 2.1 Japan</a>. <a href="./АТРИБУЦИЯ_МОДЕЛИ.md">Источник и изменения</a>.</p>
     </header>
+
+    <div id="model-views" hidden>
+      <div id="view-buttons" class="panel ui-block" role="group" aria-label="Вид модели">
+        <button class="ctrl active" type="button" data-id="exterior" aria-pressed="true">Внешний вид</button>
+        <button class="ctrl" type="button" data-id="section" aria-pressed="false">Вид в разрезе</button>
+      </div>
+      <p id="section-legend" class="panel" hidden>
+        <span class="tissue enamel">Эмаль</span>
+        <span class="tissue dentin">Дентин</span>
+        <span class="tissue pulp">Пульпа</span>
+        <small>Схематический разрез</small>
+      </p>
+    </div>
 
     <div class="bottom">
       <div id="status-panel" class="panel">

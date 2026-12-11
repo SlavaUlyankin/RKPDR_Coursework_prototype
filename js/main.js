@@ -39,7 +39,8 @@ const ui = new UIManager(overlay, {
     models.setFinish(id);
     ui.setActiveFinish(id);
   },
-  onModel: (id) => selectModel(id)
+  onModel: (id) => selectModel(id),
+  onView: (view) => selectView(view)
 });
 
 // --- AR-ядро ----------------------------------------------------------------
@@ -79,14 +80,28 @@ async function selectModel(id) {
   // Во время AR главный статус сообщает о поверхности и размещении.
   // Состояние ресурса и ошибки отображаются отдельно в notes.model.
   if (!app.session) ui.setStatus('Загрузка модели...');
+  ui.setViewBusy(true);
   const result = await models.setModel(id);
   if (result.stale) return;
   notes.model = result.note;
   refreshNotes();
   ui.setActiveModel(result.activeId);
+  ui.setActiveView(result.view);
+  ui.setViewsAvailable(result.activeId !== 'cube');
+  ui.setViewBusy(false);
   if (!app.session) {
     ui.setStatus(result.note ? 'Не удалось загрузить модель. Проверьте сведения ниже.' : 'Модель загружена.');
   }
+}
+
+async function selectView(view) {
+  ui.setViewBusy(true);
+  const result = await models.setView(view);
+  if (result.stale) return;
+  notes.model = result.note;
+  refreshNotes();
+  ui.setActiveView(result.view);
+  ui.setViewBusy(false);
 }
 
 async function init() {

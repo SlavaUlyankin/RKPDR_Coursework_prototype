@@ -30,6 +30,9 @@ export class ModelManager {
     scene.add(this.root);
 
     this.holder = null;
+    this.exterior = null;
+    this.section = null;
+    this.view = 'exterior';
     this.records = [];       // материалы текущей модели с исходными значениями
     this.currentId = null;
     this.placed = false;
@@ -46,12 +49,13 @@ export class ModelManager {
     return this.placed;
   }
 
-  // Загрузка и замена модели. Возвращает { activeId, note }
+  // Загрузка и замена модели с сохранением выбранного вида.
   async setModel(id) {
     const entry = MODELS.find((m) => m.id === id) || MODELS.find((m) => m.id === DEFAULT_MODEL_ID) || MODELS[0];
     const token = ++this.loadToken;
 
     let object = null;
+    let section = null;
     let note = '';
 
     if (entry.url) {
@@ -64,15 +68,20 @@ export class ModelManager {
       }
     }
 
+    if (object && token === this.loadToken && this.view === 'section') {
+      ({ section, note } = await this.loadSection(entry));
+    }
+
     // Пока грузилась эта модель, пользователь мог выбрать другую
     if (token !== this.loadToken) {
       if (object) this.disposeObject(object);
-      return { activeId: this.currentId, note: '', stale: true };
+      if (section) this.disposeObject(section);
+      return { stale: true };
     }
 
     if (!object) {
       if (entry.url && !USE_FALLBACK_CUBE && this.holder) {
-        return { activeId: this.currentId, note: note + ' Остаётся предыдущий объект.' };
+        return { activeId: this.currentId, view: this.view, note: note + ' Остаётся предыдущий объект.' };
       }
       object = this.createFallbackCube();
       if (entry.url) note += ' Показан запасной куб.';
@@ -81,14 +90,53 @@ export class ModelManager {
     // Ориентация исходной анатомической модели сохраняется при сбросе управления.
     // Запасной куб не переворачиваем.
     if (!object.userData.isFallback) object.rotation.x += entry.rotationX || 0;
-    this.swapObject(object);
+    this.swapObject(object, section);
     this.currentId = object.userData.isFallback && entry.url ? 'cube' : entry.id;
+    this.showView(section ? 'section' : 'exterior');
+
+    if (note) this.onNotice(note);
+    return { activeId: this.currentId, view: this.view, note };
+  }
+
+  async loadSection(entry) {
+    try {
+      const { scene: section } = await this.loader.loadAsync(entry.sectionUrl);
+      section.rotation.x += entry.rotationX;
+      return { section, note: '' };
+    } catch (error) {
+      console.warn(`Не удалось загрузить разрез ${entry.sectionUrl}:`, error);
+      return { section: null, note: `Разрез зуба «${entry.name}» не загрузился. Показан внешний вид.` };
+    }
+  }
+
+  async setView(view) {
+    const entry = MODELS.find((model) => model.id === this.currentId);
+    if (!entry || view === this.view) return { view: this.view, note: '' };
+
+    if (view === 'section' && !this.section) {
+      const token = this.loadToken;
+      const { section, note } = await this.loadSection(entry);
+      if (token !== this.loadToken) {
+        if (section) this.disposeObject(section);
+        return { stale: true };
+      }
+      if (!section) return { view: this.view, note };
+      this.section = section;
+      this.holder.add(section);
+      this.registerMaterials(section);
+    }
+
+    this.showView(view);
+    return { view: this.view, note: '' };
+  }
+
+  showView(view) {
+    this.view = view;
+    this.exterior.visible = view === 'exterior';
+    if (this.section) this.section.visible = view === 'section';
     this.applyColor(this.colorId);
     this.applyFinish(this.finishId);
     this.applyTransform();
-
-    if (note) this.onNotice(note);
-    return { activeId: this.currentId, note };
   }
 
   createFallbackCube() {
@@ -103,23 +151,42 @@ export class ModelManager {
     return cube;
   }
 
-  swapObject(object) {
+  swapObject(object, section) {
     if (this.holder) {
       this.pivot.remove(this.holder);
       this.disposeObject(this.holder);
     }
 
     this.records = [];
+    this.registerMaterials(object);
+
+    const holder = new THREE.Group();
+    holder.add(object);
+    this.normalize(holder, object);
+    if (section) {
+      holder.add(section);
+      this.registerMaterials(section);
+    }
+
+    this.exterior = object;
+    this.section = section;
+    this.holder = holder;
+    this.pivot.add(holder);
+  }
+
+  registerMaterials(object) {
     const isFallback = !!object.userData.isFallback;
 
     // Клонируем материалы, чтобы смена цвета не влияла на общие материалы
     object.traverse((child) => {
       if (!child.isMesh) return;
       const mats = Array.isArray(child.material) ? child.material : [child.material];
-      const cloned = mats.map((m) => (isFallback ? m : m.clone()));
+      const cloned = mats.map((m) => (isFallback || m.name === 'Section tissues' ? m : m.clone()));
       child.material = Array.isArray(child.material) ? cloned : cloned[0];
 
       cloned.forEach((mat) => {
+        // Цвета тканей соответствуют легенде и не зависят от отделки зуба.
+        if (mat.name === 'Section tissues') return;
         this.records.push({
           mat,
           color: mat.color ? mat.color.clone() : null,
@@ -128,34 +195,19 @@ export class ModelManager {
         });
       });
     });
-
-    const holder = new THREE.Group();
-    holder.add(object);
-    this.normalize(holder, object);
-
-    this.holder = holder;
-    this.pivot.add(holder);
   }
 
   // Масштаб и центр геометрии определяем в локальной системе нового holder,
   // до подключения к уже размещённому или повёрнутому pivot.
   normalize(holder, object) {
     object.updateMatrixWorld(true);
-    let box = new THREE.Box3().setFromObject(object, true);
+    const box = new THREE.Box3().setFromObject(object, true);
     const size = box.getSize(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z);
 
-    if (maxDim > 0) {
-      object.scale.multiplyScalar(TARGET_MODEL_SIZE / maxDim);
-    }
-
-    object.updateMatrixWorld(true);
-    box = new THREE.Box3().setFromObject(object, true);
-    const center = box.getCenter(new THREE.Vector3());
-    object.position.x -= center.x;
-    object.position.z -= center.z;
-    object.position.y -= center.y;
-    holder.updateMatrixWorld(true);
+    const scale = maxDim > 0 ? TARGET_MODEL_SIZE / maxDim : 1;
+    holder.scale.setScalar(scale);
+    holder.position.copy(box.getCenter(new THREE.Vector3())).multiplyScalar(-scale);
   }
 
   // --- Размещение ---------------------------------------------------------
@@ -203,7 +255,8 @@ export class ModelManager {
     // плоскость размещения. Центр по X/Z остаётся на точке размещения.
     this.pivot.position.y = 0;
     this.root.updateWorldMatrix(true, true);
-    const box = new THREE.Box3().setFromObject(this.pivot, true);
+    const active = this.view === 'section' ? this.section : this.exterior;
+    const box = new THREE.Box3().setFromObject(active, true);
     if (!box.isEmpty()) {
       const surfaceY = this.root.getWorldPosition(new THREE.Vector3()).y;
       this.pivot.position.y = surfaceY - box.min.y;
@@ -269,6 +322,8 @@ export class ModelManager {
       this.pivot.remove(this.holder);
       this.disposeObject(this.holder);
       this.holder = null;
+      this.exterior = null;
+      this.section = null;
     }
     this.scene.remove(this.root);
   }

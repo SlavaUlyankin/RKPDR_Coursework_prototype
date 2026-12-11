@@ -68,6 +68,59 @@ body.ar-active {
   pointer-events: auto;
 }
 
+#model-views {
+  width: 100%;
+  max-width: 480px;
+  align-self: center;
+}
+
+#view-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  pointer-events: auto;
+}
+
+#view-buttons .ctrl {
+  min-height: 44px;
+  font-size: 0.9rem;
+}
+
+#view-buttons .active {
+  background: #245cbe;
+}
+
+#view-buttons .ctrl:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+#section-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px 12px;
+  margin: 4px 0 0;
+  padding: 5px;
+  font-size: 0.75rem;
+}
+
+.tissue::before {
+  content: '';
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: var(--tissue-color);
+}
+
+.enamel { --tissue-color: #fff2d0; }
+.dentin { --tissue-color: #e0b267; }
+.pulp { --tissue-color: #b82c47; }
+
 .bottom {
   display: flex;
   flex-direction: column;

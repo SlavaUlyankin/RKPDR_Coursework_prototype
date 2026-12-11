@@ -25,7 +25,8 @@ export const MODELS = QUADRANTS.flatMap((quadrant) => TOOTH_TYPES.map(([type, la
     id: isDefault ? 'main' : name,
     name: `${quadrant.fdi}${index + 1} — ${label}`,
     group: quadrant.group,
-    url: isDefault ? './models/upper-right-first-molar.glb' : `./models/teeth/${name}.glb`,
+    url: `./models/teeth/${name}.glb`,
+    sectionUrl: `./models/sections/${name}.glb`,
     rotationX: quadrant.rotationX
   };
 }));

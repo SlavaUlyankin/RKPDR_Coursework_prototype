@@ -7,7 +7,6 @@ import {
 
 // Весь интерфейс: привязка к HTML, генерация списков, статус, защита от select в AR.
 export class UIManager {
-  // actions: onStart, onExit, onRotate(dir), onScale(dir), onReset, onColor(id), onFinish(id), onModel(id)
   constructor(root, actions) {
     this.root = root;
     this.actions = actions;
@@ -19,6 +18,11 @@ export class UIManager {
     this.exitBtn = $('exit-button');
     this.toggleBtn = $('toggle-controls');
     this.controlsEl = $('controls');
+    this.viewsEl = $('model-views');
+    this.viewButtonsEl = $('view-buttons');
+    this.viewButtons = [...this.viewButtonsEl.querySelectorAll('button')];
+    this.sectionLegendEl = $('section-legend');
+    this.viewsAvailable = false;
     this.placed = false;
     this.scaleValueEl = $('scale-value');
     this.modelListEl = $('model-list');
@@ -30,6 +34,7 @@ export class UIManager {
     this.guardXrSelect();
 
     this.setActiveModel(DEFAULT_MODEL_ID);
+    this.setActiveView('exterior');
     this.setActive(this.colorListEl, 'original');
     this.setActive(this.finishListEl, 'original');
     this.setScaleLabel(100);
@@ -88,6 +93,10 @@ export class UIManager {
     $('btn-scale-up').addEventListener('click', () => this.actions.onScale(1));
     $('btn-reset').addEventListener('click', () => this.actions.onReset());
 
+    this.viewButtons.forEach((button) => {
+      button.addEventListener('click', () => this.actions.onView(button.dataset.id));
+    });
+
     this.startBtn.addEventListener('click', () => this.actions.onStart());
     this.exitBtn.addEventListener('click', () => this.actions.onExit());
 
@@ -118,6 +127,21 @@ export class UIManager {
   setActiveColor(id) { this.setActive(this.colorListEl, id); }
   setActiveFinish(id) { this.setActive(this.finishListEl, id); }
 
+  setActiveView(view) {
+    this.setActive(this.viewButtonsEl, view);
+    this.sectionLegendEl.hidden = view !== 'section';
+  }
+
+  setViewsAvailable(available) {
+    this.viewsAvailable = available;
+    this.viewsEl.hidden = !this.placed || !available;
+  }
+
+  setViewBusy(busy) {
+    this.viewButtons.forEach((button) => { button.disabled = busy; });
+    this.viewButtonsEl.setAttribute('aria-busy', String(busy));
+  }
+
   setScaleLabel(percent) {
     this.scaleValueEl.textContent = `${percent}%`;
   }
@@ -146,6 +170,7 @@ export class UIManager {
     if (!placed) this.showControls(false);
     this.placed = placed;
     this.toggleBtn.hidden = !placed;
+    this.viewsEl.hidden = !placed || !this.viewsAvailable;
   }
 
   setARActive(active) {
